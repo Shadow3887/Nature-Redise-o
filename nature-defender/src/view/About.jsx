@@ -11,12 +11,15 @@ function About() {
       {/* ENCABEZADO CON LOGO */}
       <div className="text-center mb-10 sm:mb-14">
 
+        {/* LOGO CIRCULAR */}
         <img
           src="/img/Nature Defender.png"
           alt="Logo de Nature Defender"
           className="w-24 h-24 sm:w-28 sm:h-28
           md:w-32 md:h-32
-          object-contain mx-auto mb-5
+          rounded-full object-cover mx-auto mb-5
+          border-2 border-green-500/50
+          shadow-lg shadow-green-500/20
           hover:scale-110 transition-transform duration-300"
         />
 
@@ -40,16 +43,27 @@ function About() {
         className="grid grid-cols-1 md:grid-cols-2
         gap-8 lg:gap-12 items-center"
       >
-        {/* IMAGEN */}
-        <div className="overflow-hidden rounded-2xl
-          border border-green-900/40 shadow-xl">
-          <img
-            src="/images/about.jpg"
-            alt="Mundo de Nature Defender"
+        {/* VIDEO */}
+        <div
+          className="overflow-hidden rounded-2xl
+          border border-green-900/40 shadow-xl"
+        >
+          <video
             className="w-full h-64 sm:h-80 lg:h-96
-            object-cover hover:scale-105
-            transition-transform duration-500"
-          />
+            object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls
+          >
+            <source
+              src="/media/intro.mp4"
+              type="video/mp4"
+            />
+
+            Tu navegador no soporta la reproducción de videos.
+          </video>
         </div>
 
         {/* TEXTO */}

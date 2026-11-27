@@ -5,7 +5,8 @@ import {
   Download,
   ArrowRight,
   LogIn,
-  UserPlus
+  UserPlus,
+  X
 } from "lucide-react";
 
 function Navbar() {
@@ -55,7 +56,7 @@ function Navbar() {
           min-h-18 sm:min-h-20 flex items-center
           justify-between gap-3"
         >
-          {/* LOGO */}
+          {/* LOGO CIRCULAR */}
           <Link
             to="/"
             onClick={() => setOpen(false)}
@@ -66,7 +67,9 @@ function Navbar() {
               src="/img/Nature Defender.png"
               alt="Logo de Nature Defender"
               className="w-12 h-12 sm:w-14 sm:h-14
-              object-contain shrink-0
+              rounded-full object-cover shrink-0
+              border-2 border-green-500/50
+              shadow-lg shadow-green-500/20
               group-hover:scale-110
               transition-transform duration-300"
             />
@@ -102,6 +105,7 @@ function Navbar() {
                 </NavLink>
               ))}
 
+            {/* BOTÓN DESCARGAR */}
             <Link
               to="/download"
               className="flex items-center gap-2
@@ -148,7 +152,7 @@ function Navbar() {
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            className="xl:hidden relative z-[70]
+            className="xl:hidden relative
             w-11 h-11 flex flex-col
             items-center justify-center gap-[6px]
             rounded-xl bg-green-500/10
@@ -161,11 +165,13 @@ function Navbar() {
               rounded-full transition-all duration-300
               ${open ? "translate-y-[8px] rotate-45" : ""}`}
             />
+
             <span
               className={`block w-6 h-[2px] bg-green-400
               rounded-full transition-all duration-300
               ${open ? "opacity-0 scale-0" : ""}`}
             />
+
             <span
               className={`block w-6 h-[2px] bg-green-400
               rounded-full transition-all duration-300
@@ -204,26 +210,54 @@ function Navbar() {
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* CABECERA */}
+        {/* CABECERA DEL MENÚ */}
         <div
-          className="flex items-center gap-3
+          className="flex items-center justify-between gap-3
           px-5 py-6 border-b border-green-900/40"
         >
-          <img
-            src="/img/Nature Defender.png"
-            alt="Nature Defender"
-            className="w-14 h-14 object-contain"
-          />
+          <div className="flex items-center gap-3 min-w-0">
 
-          <div>
-            <h2 className="text-lg font-bold">
-              Nature
-              <span className="text-green-400"> Defender</span>
-            </h2>
-            <p className="text-xs text-gray-400">
-              Explora nuestra aventura
-            </p>
+            {/* LOGO CIRCULAR DEL MENÚ */}
+            <img
+              src="/img/Nature Defender.png"
+              alt="Nature Defender"
+              className="w-12 h-12 sm:w-14 sm:h-14
+              rounded-full object-cover shrink-0
+              border-2 border-green-500/50
+              shadow-lg shadow-green-500/20"
+            />
+
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold">
+                Nature
+                <span className="text-green-400"> Defender</span>
+              </h2>
+
+              <p className="text-xs text-gray-400">
+                Explora nuestra aventura
+              </p>
+            </div>
           </div>
+
+          {/* BOTÓN X PARA CERRAR */}
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Cerrar menú"
+            className="w-10 h-10 shrink-0
+            flex items-center justify-center
+            rounded-xl
+            bg-green-500/10
+            border border-green-500/30
+            text-green-400
+            hover:bg-red-500/10
+            hover:text-red-400
+            hover:border-red-500/40
+            active:scale-95
+            transition-all duration-300"
+          >
+            <X size={24} />
+          </button>
         </div>
 
         {/* ENLACES */}
@@ -263,6 +297,8 @@ function Navbar() {
 
         {/* BOTONES DE AUTENTICACIÓN */}
         <div className="p-5 border-t border-green-900/40 space-y-3">
+
+          {/* INICIAR SESIÓN */}
           <Link
             to="/login"
             onClick={() => setOpen(false)}
@@ -275,6 +311,7 @@ function Navbar() {
             Iniciar sesión
           </Link>
 
+          {/* REGISTRARSE */}
           <Link
             to="/register"
             onClick={() => setOpen(false)}
@@ -286,6 +323,7 @@ function Navbar() {
             Registrarse
           </Link>
 
+          {/* COPYRIGHT */}
           <p className="text-gray-500 text-xs text-center pt-2">
             © {new Date().getFullYear()} Nature Defender
           </p>

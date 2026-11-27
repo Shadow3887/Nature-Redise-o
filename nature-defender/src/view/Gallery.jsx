@@ -3,12 +3,11 @@ import { X } from "lucide-react";
 import GalleryCard from "../components/GalleryCard";
 
 const images = [
-  "/images/gallery1.jpg",
-  "/images/gallery2.jpg",
-  "/images/gallery3.jpg",
-  "/images/gallery4.jpg",
-  "/images/gallery5.jpg",
-  "/images/gallery6.jpg"
+  "/img/juego.jpeg",
+  "/img/ojo.jpg",
+  "/img/devastatador.jpg",
+  "/img/juego 2.jpeg",
+  "/img/protagonista.jpg"
 ];
 
 function Gallery() {

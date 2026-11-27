@@ -1,9 +1,9 @@
 export const characters = [
   {
     id: 1,
-    name: "Aang",
+    name: "Sylvara",
     role: "Protagonista",
-    image: "/images/aang.png",
+    image: "/img/protagonista.jpg",
     description:
       "Un valiente defensor de la naturaleza que lucha por proteger el planeta."
   },

@@ -1,0 +1,5 @@
+NATURE DEFENDER - version web
+Sube la carpeta completa (index.html + carpeta assets) a tu pagina web.
+Abre index.html para jugar. No necesita instalar nada.
+Para incrustarlo en otra pagina:
+<iframe src="NatureDefender_web/index.html" width="960" height="540" allow="fullscreen; autoplay" style="border:0"></iframe>
